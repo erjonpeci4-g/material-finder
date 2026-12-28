@@ -66,7 +66,7 @@ def qe_input(atoms, mesh, ecut, rho, smear, out, kind='mv'):
     files = {k: next(p.name for p in PSEUDO.iterdir() if p.name.lower().startswith(k.lower() + '_pbe')) for k in kinds}
     mag = ''.join(f'  starting_magnetization({kinds.index(k) + 1}) = {MAGNETIC[k]}\n' for k in spin)
     return (f"&CONTROL\n  calculation='scf'\n  prefix='x'\n  outdir='{out}'\n  pseudo_dir='{PSEUDO}'\n  disk_io='nowf'\n/\n"
-            f"&SYSTEM\n  ibrav=0\n  nat={len(atoms)}\n  ntyp={len(kinds)}\n  ecutwfc={ecut}\n  ecutrho={ecut * rho}\n"
+            f"&SYSTEM\n  ibrav=0\n  nat={len(atoms)}\n  ntyp={len(kinds)}\n  ecutwfc={ecut}\n  ecutrho={ecut * rho}\n" +
             # Cold smearing ('mv') suits metals. In a crystal with a gap its Fermi level is not unique and energies jump, so silicon
             # uses fixed occupations.
             ("  occupations='fixed'\n" if kind == 'fixed' else f"  occupations='smearing'\n  smearing='{kind}'\n  degauss={smear}\n") + (f'  nspin=2\n{mag}' if spin else '') +

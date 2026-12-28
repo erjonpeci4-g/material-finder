@@ -58,3 +58,12 @@ def test_a_rough_curve_is_noticed(monkeypatch):
     monkeypatch.setattr(ph, 'qe_energy', fake)
     r = ph.qe_eos(ph.CRYSTALS['Al'])
     assert r['retried'] and 'gauss' in seen and abs(r['K'] - 78) < 0.5
+
+
+@pytest.mark.skipif(not (ROOT / 'data/pseudo').exists(), reason='run get_data.sh first')
+def test_quantum_input_says_what_we_mean(monkeypatch):
+    monkeypatch.setattr(ph, 'PSEUDO', ROOT / 'data/pseudo')
+    metal = ph.qe_input(ph.atoms_of(ph.CRYSTALS['Ni']), [8, 8, 8], 40, 8, 0.02, 'o')
+    assert "smearing='mv'" in metal and 'nspin=2' in metal and 'ecutrho=320' in metal and '8 8 8 0 0 0' in metal and 'ni_pbe' in metal
+    gap = ph.qe_input(ph.atoms_of(ph.CRYSTALS['Si']), [8, 8, 8], 40, 8, 0.02, 'o', 'fixed')
+    assert "occupations='fixed'" in gap and 'degauss' not in gap and 'nspin' not in gap

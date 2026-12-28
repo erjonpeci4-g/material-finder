@@ -18,6 +18,11 @@ from .model import CrystalNet, Shelf, collate
 
 SET = dict(epochs=60, batch=128, lr=3e-3, decay=1e-2, dim=96, layers=3, drop=0.1, seed=7)
 OUT = ROOT / 'results/ml'
+if (OUT / 'tuning.jsonl').exists():   # the setting with the lowest validation error wins, whatever it is (see ml/quick.py)
+    tried = [json.loads(x) for x in (OUT / 'tuning.jsonl').read_text().splitlines()]
+    BEST = min((x for x in tried if x['change']['epochs'] >= 40), key=lambda x: x['error'], default=dict(change={}))['change']
+else:
+    BEST = {}
 MODELS = ROOT / 'models'
 
 
@@ -47,7 +52,7 @@ def predict(model, graphs, device):
 
 
 def fit(d, idx, device, seed=0, **change):
-    s = {**SET, **change}
+    s = {**SET, **(change or BEST)}
     torch.manual_seed(s['seed'] + seed)
     rng = np.random.default_rng(s['seed'] + seed)
     model = CrystalNet(table(), s['dim'], s['layers'], s['drop']).to(device)
@@ -93,7 +98,7 @@ def main():
         model = fit(d, tr, device, seed=k)
         p = predict(model, [d['graphs'][i] for i in te], device)
         if split == 'system':
-            torch.save(dict(state=model.state_dict(), mean=model.mean, std=model.std, set=SET), MODELS / f'net-{k}.pt')
+            torch.save(dict(state=model.state_dict(), mean=model.mean, std=model.std, set={**SET, **BEST}), MODELS / f'net-{k}.pt')
         np.savez(done, id=np.array(d['id'])[te], y=d['y'][te], p=p)
         print(f'{split} fold {k}: error {np.abs(p - d["y"][te]).mean():.4f} in log10(GPa), {time.time() - start:.0f} s', flush=True)
 

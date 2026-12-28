@@ -4,8 +4,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent / 'app'
 PORT = 8045
-TYPES = {'.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml'}
-FILES = {'/': 'page.html', '/data.json': 'data.json', '/page.js': 'page.js', '/icon.svg': 'icon.svg'}
+TYPES = {'.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.ttf': 'font/ttf'}
+FILES = {'/': 'page.html', '/data.json': 'data.json', '/page.js': 'page.js', '/icon.svg': 'icon.svg', '/anybody.ttf': 'fonts/anybody.ttf'}
 
 
 class Page(http.server.BaseHTTPRequestHandler):
