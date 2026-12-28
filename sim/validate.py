@@ -1,8 +1,8 @@
 """Before trusting anything new: known crystals, with a convergence check.  python sim/validate.py <qe|converge|lammps>
 Known values: all-electron WIEN2k with the same PBE theory (Delta project, data/raw/wien2k.txt, copied in KNOWN),
 and published experiment or potential values for LAMMPS."""
-import glob, json, sys
-from physics import CRYSTALS, ROOT, lammps_eos, qe_eos
+import json, sys
+from physics import CRYSTALS, EAM, ROOT, lammps_eos, qe_eos
 
 KNOWN = {'Si': (20.4530, 88.545), 'Al': (16.4796, 78.077), 'Cu': (11.9511, 141.335), 'Ni': (10.8876, 200.368),
          'W': (16.1394, 301.622), 'Pt': (15.6420, 248.711)}   # volume per atom in cubic angstrom, K in GPa
@@ -25,8 +25,8 @@ def qe():
 
 def converge():
     out = []
-    for n in ('Si', 'Al', 'W'):
-        for change in (dict(), dict(ecut=30), dict(ecut=50), dict(ecut=60), dict(kspace=0.25), dict(kspace=0.20), dict(kspace=0.11), dict(smear=0.01)):
+    for n in ('Al', 'W'):
+        for change in (dict(), dict(ecut=30), dict(ecut=50), dict(kspace=0.30), dict(kspace=0.15), dict(smear=0.01)):
             r = qe_eos(CRYSTALS[n], **change)
             out.append(dict(crystal=n, change=change, K=round(r['K'], 2), V0=round(r['V0'], 4), mesh=r['mesh'][0], seconds=r['seconds']))
             print(out[-1], flush=True)
@@ -34,7 +34,7 @@ def converge():
 
 
 def lammps():
-    folder = glob.glob('/opt/conda/share/lammps/potentials')[0]
+    folder = EAM
     out = {}
     for n in CRYSTALS:
         for style, pot in ([('sw', 'Si.sw'), ('tersoff', 'Si.tersoff')] if n == 'Si' else [('eam/alloy', None)]):

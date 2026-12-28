@@ -73,10 +73,24 @@ def flat(d):
     return np.nan_to_num(np.concatenate(parts + [[v, np.log(v), r.min(), r.mean(), len(set(d['symbols']))]]), nan=-1)
 
 
-def mixture(d):
-    """The no-AI rule: average the measured stiffness of the pure metals, weighted by the room each takes (Hill average)."""
-    from pymatgen.core import Element
-    k = np.array([element(s)[FACTS.index('bulk_modulus')] for s in d['symbols']])
-    v = np.array([float(Element(s).molar_volume) for s in d['symbols']])
+GROUND = {**dict.fromkeys('Al Ni Cu Pd Ag Pt Au'.split(), 225), **dict.fromkeys('Cr Fe Mo Ta W'.split(), 229), **dict.fromkeys('Mg Ti Co Zr'.split(), 194)}
+
+
+def pure_metals(train):
+    """K and volume per atom of each pure metal in its everyday structure, from the training crystals: {symbol: (K, volume)}."""
+    from pymatgen.core import Lattice, Structure
+    from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
+    out = {'W': (301.6, 16.14)}  # no plain tungsten in the data: same theory, Delta project's WIEN2k value
+    for d in train:
+        s = d['symbols'][0]
+        if len(set(d['symbols'])) == 1 and s in GROUND and len(d['symbols']) <= 2:
+            if SpacegroupAnalyzer(Structure(Lattice(d['cell']), d['symbols'], d['frac']), 0.01).get_space_group_number() == GROUND[s]:
+                out[s] = (10 ** d['logk'], volume_per_atom(d))
+    return out
+
+
+def mixture(d, pure):
+    """The no-AI rule: average the stiffness of the pure metals, weighted by the room each takes (Hill average)."""
+    k, v = np.array([pure[s] for s in d['symbols']]).T
     w = v / v.sum()
     return float(((w * k).sum() + 1 / (w / k).sum()) / 2)
