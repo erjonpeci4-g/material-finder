@@ -1,0 +1,14 @@
+.venv/
+.venv-app/
+data/raw/
+data/work/*.pkl
+data/work/train.json
+data/pseudo/
+models/
+dist/
+results/energies/*.log
+__pycache__/
+*.pyc
+sim/build.log
+sim/t.py
+data/eam/*.alloy

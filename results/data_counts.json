@@ -1,0 +1,15 @@
+{
+ "train": 10637,
+ "family_labelled": 350,
+ "family_binary": 293,
+ "pool": 98,
+ "pool_without_label": 29,
+ "screened": {
+  "not cubic": 692,
+  "more than 6 atoms": 62,
+  "far from stable": 68,
+  "candidate": 98,
+  "atoms can shift": 2
+ },
+ "systems_shared": 0
+}
