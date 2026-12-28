@@ -2,3 +2,4 @@
 {"change": {"epochs": 40}, "error": 0.0579, "seconds": 128}
 {"change": {"epochs": 40, "dim": 160}, "error": 0.0584, "seconds": 195}
 {"change": {"epochs": 40, "drop": 0.25}, "error": 0.0574, "seconds": 121}
+{"change": {"epochs": 80, "batch": 64}, "error": 0.0617, "seconds": 433}

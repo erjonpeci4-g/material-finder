@@ -1,0 +1,7 @@
+[gpu] waiting, in use by: part-maker since 28 Dec 17:24
+[gpu] material-finder has the card
+system fold 0: error 0.0612 in log10(GPa), 154 s
+system fold 1: error 0.0600 in log10(GPa), 123 s
+system fold 2: error 0.0590 in log10(GPa), 136 s
+system fold 3: error 0.0591 in log10(GPa), 150 s
+system fold 4: error 0.0575 in log10(GPa), 140 s

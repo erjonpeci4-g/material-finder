@@ -1,0 +1,7 @@
+[gpu] waiting, in use by: nobody
+[gpu] material-finder has the card
+leaked fold 0: error 0.0583 in log10(GPa), 109 s
+leaked fold 1: error 0.0560 in log10(GPa), 108 s
+leaked fold 2: error 0.0570 in log10(GPa), 95 s
+leaked fold 3: error 0.0544 in log10(GPa), 94 s
+leaked fold 4: error 0.0562 in log10(GPa), 95 s

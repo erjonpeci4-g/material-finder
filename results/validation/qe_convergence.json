@@ -64,5 +64,55 @@
   "V0": 16.1602,
   "mesh": 14,
   "seconds": 148.1
+ },
+ {
+  "crystal": "W",
+  "change": {
+   "ecut": 30
+  },
+  "K": 304.06,
+  "V0": 16.1616,
+  "mesh": 14,
+  "seconds": 120.0
+ },
+ {
+  "crystal": "W",
+  "change": {
+   "ecut": 50
+  },
+  "K": 304.02,
+  "V0": 16.1531,
+  "mesh": 14,
+  "seconds": 337.5
+ },
+ {
+  "crystal": "W",
+  "change": {
+   "kspace": 0.3
+  },
+  "K": 307.73,
+  "V0": 16.1707,
+  "mesh": 10,
+  "seconds": 200.5
+ },
+ {
+  "crystal": "W",
+  "change": {
+   "kspace": 0.15
+  },
+  "K": 302.24,
+  "V0": 16.1486,
+  "mesh": 19,
+  "seconds": 500.1
+ },
+ {
+  "crystal": "W",
+  "change": {
+   "smear": 0.01
+  },
+  "K": 302.18,
+  "V0": 16.1769,
+  "mesh": 14,
+  "seconds": 358.1
  }
 ]
