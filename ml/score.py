@@ -1,7 +1,7 @@
 """All numbers in one place: results/summary.json and app/data.json.  python -m ml.score"""
 import json
 import numpy as np
-from scipy.stats import spearmanr
+from scipy.stats import hypergeom, spearmanr
 from .choose import GOALS, ensemble, ranking
 from .data import ROOT, WORK
 from .model import CrystalNet
@@ -56,7 +56,7 @@ def family():
     keep = [i for i, s in enumerate(d['system']) if s.count('-') == 1]
     ids, y, systems = [d['id'][i] for i in keep], d['y'][keep], [d['system'][i] for i in keep]
     mean, _ = ensemble([d['graphs'][i] for i in keep])
-    hidden = dict(network=mean, forest=np.log10(10 ** np.load(OUT / 'forest-new.npz')['family'][keep]), mixing_rule=np.log10(d['mixture'][keep]))
+    hidden = dict(network=mean, forest=np.load(OUT / 'forest-new.npz')['family'][keep], mixing_rule=np.log10(d['mixture'][keep]))
     out = {k: err(p, y) for k, p in hidden.items()}
     out['network']['better_than_forest_by'] = interval(np.abs(hidden['forest'] - y), np.abs(mean - y), systems)
     out['network']['better_than_mixing_rule_by'] = interval(np.abs(hidden['mixing_rule'] - y), np.abs(mean - y), systems)
@@ -88,18 +88,19 @@ def family():
 
 def checks():
     pool, prot = json.loads((WORK / 'pool.json').read_text()), json.loads((ROOT / 'results/protocol.json').read_text())
-    lam = json.loads((ROOT / 'results/lammps.json').read_text())
     qe = {d['id']: json.loads((ROOT / f"results/qe/{d['id']}.json").read_text()) for d in pool if (ROOT / f"results/qe/{d['id']}.json").exists()}
     good = {i: r['K'] for i, r in qe.items() if r.get('K', -1) > 0}
     out = dict(pool=len(pool), calculated=len(qe), failed=sorted(i for i, r in qe.items() if i not in good), wishes={})
-    k = dict(prot['predicted'], lammps={i: r['K'] for i, r in lam.items() if r.get('K', -1) > 0})
+    k = prot['predicted']
     for g, (score, allowed) in GOALS.items():
         have = [d for d in pool if d['id'] in good and allowed(d)]
         n = sum(1 for d in pool if allowed(d))
         best = set(ranking(good, have, g)[:round(n / 5)])
-        who = dict(prot['picks'][g], lammps=ranking(k['lammps'], [d for d in pool if d['id'] in k['lammps']], g)[:prot['top']])
+        who = prot['picks'][g]
+        hits = {m: sum(i in best for i in ids) for m, ids in who.items()}
         out['wishes'][g] = dict(allowed=n, best_fifth=len(best), chance_percent=round(100 * len(best) / n, 1),
-                                confirmed={m: sum(i in best for i in ids) for m, ids in who.items()},
+                                confirmed=hits,
+                                luck={m: float(f'{hypergeom.sf(h - 1, n, len(best), prot["top"]):.2g}') for m, h in hits.items()},  # chance that blind picking does this well or better
                                 network_missed=[i for i in who['net'] if i not in best], true_order=ranking(good, have, g), best=sorted(best))
     ids = sorted(good)
     truth = np.log10([good[i] for i in ids])
@@ -120,6 +121,8 @@ if __name__ == '__main__':
     c, app = checks()
     out = dict(splits=splits(), family=family(), checks=c)
     (ROOT / 'results/summary.json').write_text(json.dumps(out, indent=1))
+    al = json.loads((ROOT / 'results/validation/qe_known.json').read_text())['Al']
+    app['aluminium'] = dict(K=round(al['K'], 1), K1=round(al['K1'], 2))
     app['score'] = {g: w['confirmed'] for g, w in c['wishes'].items()}
     (ROOT / 'app/data.json').write_text(json.dumps(app))
     print(json.dumps(out, indent=1))

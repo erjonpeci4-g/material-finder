@@ -67,3 +67,11 @@ def test_quantum_input_says_what_we_mean(monkeypatch):
     assert "smearing='mv'" in metal and 'nspin=2' in metal and 'ecutrho=320' in metal and '8 8 8 0 0 0' in metal and 'ni_pbe' in metal
     gap = ph.qe_input(ph.atoms_of(ph.CRYSTALS['Si']), [8, 8, 8], 40, 8, 0.02, 'o', 'fixed')
     assert "occupations='fixed'" in gap and 'degauss' not in gap and 'nspin' not in gap
+
+
+def test_left_handed_cell_becomes_right_handed_without_moving_atoms():
+    """Eleven alloys crashed LAMMPS because of this."""
+    a = ph.Atoms('AlPt', cell=[[0, 3, 0], [3.5, 0, 0], [0, .4, 4]], scaled_positions=[[0, 0, 0], [.2, .5, .6]], pbc=True)
+    b = ph.right_handed(a)
+    assert np.linalg.det(a.cell.array) < 0 < np.linalg.det(b.cell.array)
+    assert np.allclose(a.positions, b.positions) and np.isclose(a.get_volume(), b.get_volume())

@@ -617,9 +617,6 @@
 "K1": 6.7328,
 "rms_meV": 0.1215
 },
-"k506": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -16.158937129517803 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -16.158937129517803 0 -12.99259914212756 0 -12.055628141286975 -9"
-},
 "k511": {
 "V0": 185.1521,
 "K": 130.852,
@@ -722,9 +719,6 @@
 "K1": 3.9724,
 "rms_meV": 0.0289
 },
-"k1716": {
-"error": "ValueError: the minimum is outside the volumes tried"
-},
 "k1718": {
 "V0": 513.9641,
 "K": 46.3473,
@@ -754,9 +748,6 @@
 "K": 213.4833,
 "K1": 6.6791,
 "rms_meV": 1.2882
-},
-"k1908": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -18.563127935547286 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -18.563127935547286 0 -16.620241882331282 0 -9.903707900707019 8."
 },
 "k1921": {
 "V0": 115.838,
@@ -817,9 +808,6 @@
 "K": 102.9164,
 "K1": 2.6632,
 "rms_meV": 0.043
-},
-"k2296": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -18.399529820149645 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -18.399529820149645 0 -9.54766818145188 0 -8.473261974702746 -15."
 },
 "k2356": {
 "V0": 50.6723,
@@ -970,9 +958,6 @@
 "K": 130.9018,
 "K1": 2.5901,
 "rms_meV": 0.1234
-},
-"k3212": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -18.285443038175696 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -18.285443038175696 0 -10.478703957860674 0 -9.35565996419119 -14"
 },
 "k3251": {
 "V0": 146.2468,
@@ -1219,9 +1204,6 @@
 "K": 88.3332,
 "K1": 5.337,
 "rms_meV": 0.4238
-},
-"k4085": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -18.18705162077691 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -18.18705162077691 0 -9.186883583400387 0 -8.141702773185013 -15.6"
 },
 "k4092": {
 "V0": 50.6685,
@@ -1787,9 +1769,6 @@
 "K1": 6.5491,
 "rms_meV": 0.1015
 },
-"k6817": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -20.778180052341447 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -20.778180052341447 0 -14.372518908283027 0 -13.047803401599246 -"
-},
 "k6825": {
 "V0": 185.4137,
 "K": 177.9507,
@@ -1862,9 +1841,6 @@
 "K1": 13.3146,
 "rms_meV": 0.4055
 },
-"k7058": {
-"error": "ValueError: energy has no minimum here"
-},
 "k7062": {
 "V0": 78.65,
 "K": 159.6513,
@@ -1894,9 +1870,6 @@
 "K": 204.8966,
 "K1": 4.2896,
 "rms_meV": 0.1585
-},
-"k7241": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -15.090684886335014 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -15.090684886335014 0 -13.776281019220269 0 -9.975158043116629 6."
 },
 "k7277": {
 "V0": 131.236,
@@ -1963,9 +1936,6 @@
 "K": 143.1251,
 "K1": 3.9343,
 "rms_meV": 0.1805
-},
-"k7666": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -20.108540046727434 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -20.108540046727434 0 -18.37830420127786 0 -13.424227102795953 8."
 },
 "k7677": {
 "V0": 64.0417,
@@ -2062,9 +2032,6 @@
 "K": 124.1425,
 "K1": 2.6765,
 "rms_meV": 0.0746
-},
-"k8187": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -17.883078441544118 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -17.883078441544118 0 -9.158300591282618 0 -8.122068867564515 -15"
 },
 "k8236": {
 "V0": 183.8008,
@@ -2210,9 +2177,6 @@
 "K1": 12.6347,
 "rms_meV": 0.3818
 },
-"k8794": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -17.881297602538915 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -17.881297602538915 0 -9.176549945593349 0 -8.139138825211779 -15"
-},
 "k8802": {
 "V0": 255.062,
 "K": 127.572,
@@ -2236,9 +2200,6 @@
 "K": 106.968,
 "K1": 3.5242,
 "rms_meV": 0.0502
-},
-"k9108": {
-"error": "Exception: ERROR: Illegal region prism xlo: 0 >= xhi: -20.658612010339127 (src/region_prism.cpp:175)\nLast input line: region b prism 0 -20.658612010339127 0 -20.089945689510603 0 -19.727944401259013 -"
 },
 "k9125": {
 "V0": 32.1729,
@@ -2647,5 +2608,77 @@
 "K": 88.9553,
 "K1": 4.8563,
 "rms_meV": 0.0657
+},
+"k506": {
+"V0": 93.6406,
+"K": 157.0226,
+"K1": 6.5881,
+"rms_meV": 0.1189
+},
+"k1716": {
+"error": "ValueError: the minimum is outside the volumes tried"
+},
+"k1908": {
+"V0": 413.8441,
+"K": 112.329,
+"K1": 1.915,
+"rms_meV": 0.6032
+},
+"k2296": {
+"V0": 207.8448,
+"K": 56.3478,
+"K1": 0.4145,
+"rms_meV": 0.0569
+},
+"k3212": {
+"V0": 25.5811,
+"K": 193.8464,
+"K1": 3.4638,
+"rms_meV": 0.0148
+},
+"k4085": {
+"V0": 175.9758,
+"K": 257.7464,
+"K1": 1.6838,
+"rms_meV": 0.0724
+},
+"k6817": {
+"V0": 147.0996,
+"K": 225.7561,
+"K1": 3.4132,
+"rms_meV": 0.1682
+},
+"k7058": {
+"error": "ValueError: energy has no minimum here"
+},
+"k7241": {
+"V0": 265.3928,
+"K": 159.6588,
+"K1": 4.2572,
+"rms_meV": 0.1693
+},
+"k7666": {
+"V0": 192.4361,
+"K": 125.459,
+"K1": 4.1625,
+"rms_meV": 0.0949
+},
+"k8187": {
+"V0": 176.5289,
+"K": 181.9977,
+"K1": 2.4909,
+"rms_meV": 0.5123
+},
+"k8794": {
+"V0": 178.055,
+"K": 205.5023,
+"K1": 1.2644,
+"rms_meV": 0.1141
+},
+"k9108": {
+"V0": 1009.2582,
+"K": 70.5847,
+"K1": 4.9305,
+"rms_meV": 0.2676
 }
 }

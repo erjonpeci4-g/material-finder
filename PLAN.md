@@ -46,15 +46,13 @@ The Materials Project terms page refused automated reading, so its CC BY 4.0 lic
 - Splitting one quantum calculation over three linked processes was slower than three separate calculations side by side, because the laptop was shared.
 - The mixing rule had no value for zirconium in the element table. It now uses the pure metals from the training data (same theory), which also makes it a stronger rival.
 
-## Where this stands (28 December 2026, stopped by a usage limit)
-Known crystals, Quantum ESPRESSO against WIEN2k: Si +0.1%, Al -2.5%, Cu +0.7%, Ni -1.7%, W +0.3%, Pt +0.4%. Aluminium convergence: cutoff 30 to 50 Ry changes K by 0.03 GPa; k-spacing 0.30 / 0.20 / 0.15 gives 75.6 / 76.2 / 77.0.
-Left running, all saved to disk: tungsten convergence (`results/validation.log`), LAMMPS sweep (`results/lammps.log`, `results/lammps.json`), training in the card queue (`results/ml/train-*.log`).
-No candidate has been calculated with Quantum ESPRESSO and no picks are frozen yet. The app was only seen with stand-in numbers; `app/data.json` does not exist.
+## Settings of the physics check, fixed before the first candidate
+Cutoff 40 Ry (320 Ry for the charge), k-spacing 0.20 per angstrom, cold smearing 0.02 Ry, seven sizes.
+- Tungsten: coarser sampling (0.30) changes K by +1.7%, finer (0.15) by -0.1%. So 0.20 it is.
+- Cheaper cutoffs looked safe on aluminium and tungsten (30 Ry changes K by 0.0% and 0.5%). Tried on three alloys that are not candidates, 30 Ry failed on the magnetic one, AlCo3: energies jump by up to 10 meV, the same jumps with two smearing methods. At 40 Ry they are smooth to 0.1 meV. Checking only the pure metals would have missed this.
+- About 4 minutes per crystal on three cores.
+- LAMMPS also picks ten per wish, frozen with the others.
+- Eleven non-cubic alloys of the family first crashed LAMMPS because their axes were left-handed. Fixed, with a test. Two still fail and are counted as failed.
 
-Next, in this order:
-1. Check that `net-system-0..4`, `net-random-0..4`, `net-leaked-0..4` exist in `results/ml`; if not, `sh train.sh ml.train system` (then random, leaked). Finished folds are skipped.
-2. Choose the k-spacing and cutoff from the tungsten check, set `QE` in `sim/physics.py`, write the choice here.
-3. `python -m ml.choose`, then commit `results/protocol.json` BEFORE step 4.
-4. `sh run_sim.sh python -u sim/campaign.py qe` (98 crystals, resumable, hours).
-5. Add `aluminium` (K and K1 from `results/validation/qe_known.json`) to the app data in `ml/score.py`: the page needs `data.aluminium` and it is not written yet. Then `python -m ml.score`.
-6. Tests, README.md, SKILLS.md, the @RESULTS@ / @WRONG@ / @QUESTIONS@ parts of EXPLAIN.md, handoff/, a reproducibility rerun, make_zip.py tried from an empty folder, screenshots compared with DESIGNS.md.
+## Where this stands (28 December 2026)
+Picks frozen in `results/protocol.json`. The check runs with `sh run_checks.sh` (turns of 85 minutes, resumable, `results/qe.log`). Then `python -m ml.score`, tests, README.md, SKILLS.md, EXPLAIN.md, handoff/, repeat run, zip.

@@ -1,0 +1,97 @@
+[
+ {
+  "crystal": "Zr3Ag",
+  "atoms": 4,
+  "change": {
+   "ecut": 30,
+   "kspace": 0.25
+  },
+  "K": 97.4,
+  "V0": 85.598,
+  "rough": 0.63,
+  "mesh": [
+   6,
+   6,
+   6
+  ],
+  "moment": 0.0,
+  "retried": false,
+  "core_seconds": 340
+ },
+ {
+  "crystal": "Zr3Ag",
+  "atoms": 4,
+  "change": {
+   "ecut": 40,
+   "kspace": 0.2
+  },
+  "K": 97.59,
+  "V0": 85.678,
+  "rough": 0.01,
+  "mesh": [
+   8,
+   8,
+   8
+  ],
+  "moment": 0.0,
+  "retried": false,
+  "core_seconds": 805
+ },
+ {
+  "crystal": "AlCo3",
+  "atoms": 4,
+  "change": {
+   "ecut": 40,
+   "kspace": 0.2
+  },
+  "K": 187.92,
+  "V0": 45.82,
+  "rough": 0.09,
+  "mesh": [
+   9,
+   9,
+   9
+  ],
+  "moment": 4.01,
+  "retried": false,
+  "core_seconds": 722
+ },
+ {
+  "crystal": "TiAu",
+  "atoms": 2,
+  "change": {
+   "ecut": 30,
+   "kspace": 0.2
+  },
+  "K": 141.58,
+  "V0": 34.729,
+  "rough": 0.02,
+  "mesh": [
+   10,
+   10,
+   10
+  ],
+  "moment": 0.0,
+  "retried": false,
+  "core_seconds": 202
+ },
+ {
+  "crystal": "TiAu",
+  "atoms": 2,
+  "change": {
+   "ecut": 40,
+   "kspace": 0.2
+  },
+  "K": 140.9,
+  "V0": 34.727,
+  "rough": 0.01,
+  "mesh": [
+   10,
+   10,
+   10
+  ],
+  "moment": 0.0,
+  "retried": false,
+  "core_seconds": 262
+ }
+]

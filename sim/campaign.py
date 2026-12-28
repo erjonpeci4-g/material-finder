@@ -9,8 +9,9 @@ POOL = json.loads((ROOT / 'data/work/pool.json').read_text())
 
 def lammps():
     todo = POOL + json.loads((ROOT / 'data/work/family.json').read_text())
-    out, start = {}, time.time()
-    for d in todo:
+    saved, start = ROOT / 'results/lammps.json', time.time()
+    out = {i: x for i, x in json.loads(saved.read_text()).items() if 'error' not in x} if saved.exists() else {}
+    for d in (d for d in todo if d['id'] not in out):
         cubic = d['group'] >= 195 and 'above_hull' in d
         try:
             out[d['id']] = {k: round(v, 4) for k, v in lammps_eos(d, relax=not cubic).items()}
@@ -25,10 +26,13 @@ def qe():
     n, of = (int(x) for x in sys.argv[sys.argv.index('--part') + 1].split('/')) if '--part' in sys.argv else (0, 1)
     folder = ROOT / 'results/qe'
     folder.mkdir(exist_ok=True)
+    stop = time.time() + 60 * (float(sys.argv[sys.argv.index('--minutes') + 1]) if '--minutes' in sys.argv else 1e6)
     for name in order[n::of]:
         saved = folder / f'{name}.json'
         if saved.exists():
             continue
+        if time.time() > stop:
+            sys.exit(3)   # more to do, next turn
         try:
             try:
                 r = qe_eos(by[name], cores=int(sys.argv[sys.argv.index('--cores') + 1]) if '--cores' in sys.argv else 3)

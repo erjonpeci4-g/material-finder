@@ -43,17 +43,20 @@ def main():
         raise SystemExit('The protocol is already frozen.')
     pool, x = json.loads((WORK / 'pool.json').read_text()), load('pool')
     mean, spread = ensemble(x['graphs'])
+    lam = json.loads((ROOT / 'results/lammps.json').read_text())
     k = {
         'net': dict(zip(x['id'], (10 ** mean).round(2).tolist())),
         'forest': dict(zip(x['id'], (10 ** np.load(OUT / 'forest-new.npz')['pool']).round(2).tolist())),
         'mixture': dict(zip(x['id'], x['mixture'].round(2).tolist())),
+        'lammps': {d['id']: round(lam[d['id']]['K'], 2) for d in pool if lam[d['id']].get('K', -1) > 0},
     }
-    picks = {g: {m: ranking(k[m], pool, g)[:TOP] for m in k} for g in GOALS}
+    assert all(np.isfinite(v) for m in k.values() for v in m.values())
+    picks = {g: {m: ranking(k[m], [d for d in pool if d['id'] in k[m]], g)[:TOP] for m in k} for g in GOALS}
     rng = np.random.default_rng(SEED)
     for g in GOALS:
         allowed = sorted(ranking(k['net'], pool, g))
         picks[g]['random'] = sorted(rng.choice(allowed, TOP, replace=False).tolist())
-    first = [i for g in GOALS for m in ('net', 'random', 'mixture', 'forest') for i in picks[g][m]]
+    first = [i for g in GOALS for m in ('net', 'random', 'mixture', 'forest', 'lammps') for i in picks[g][m]]
     order = list(dict.fromkeys(first + rng.permutation([d['id'] for d in pool]).tolist()))
     out.write_text(json.dumps(dict(top=TOP, seed=SEED, predicted=k, spread=dict(zip(x['id'], spread.round(4).tolist())), picks=picks,
                                    checked_first=len(dict.fromkeys(first)), order=order), indent=1))

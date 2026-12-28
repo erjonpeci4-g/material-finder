@@ -56,6 +56,13 @@ def scaled(atoms, s):
     return a
 
 
+def right_handed(atoms):
+    """LAMMPS needs right-handed axes. A left-handed cell is the same crystal with its first two axes named the other way round."""
+    if np.linalg.det(atoms.cell.array) > 0:
+        return atoms
+    return Atoms(atoms.get_chemical_symbols(), cell=atoms.cell.array[[1, 0, 2]], scaled_positions=atoms.get_scaled_positions()[:, [1, 0, 2]], pbc=True)
+
+
 def kmesh(atoms, spacing):
     return [max(1, int(np.ceil(np.linalg.norm(b) * 2 * np.pi / spacing))) for b in atoms.cell.reciprocal()]
 
@@ -125,7 +132,7 @@ def lammps_eos(d, style='eam/alloy', potential=None, scales=SCALES, relax=False)
     atoms, kinds = atoms_of(d), sorted(set(d['symbols']))
     potential = potential or EAM / 'metals16.eam.alloy'
     rep = [max(1, int(np.ceil(14 / x))) for x in atoms.cell.lengths()]
-    atoms = atoms.repeat(rep)
+    atoms = right_handed(atoms.repeat(rep))
     std, turn = atoms.cell.standard_form()
     atoms.set_cell(std, scale_atoms=True)
     if min(abs(np.linalg.det(atoms.cell.array)), 1) < 1e-3:
