@@ -3,7 +3,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
-FILES = ['start.py', 'serve.py', 'README.md', 'EXPLAIN.md', 'PLAN.md', 'handoff/shots/start.png', 'app/page.html', 'app/page.js', 'app/data.json', 'app/icon.svg', 'app/fonts/anybody.ttf', 'app/fonts/OFL.txt', 'results/summary.json',
+FILES = ['start.py', 'serve.py', 'README.md', 'PLAN.md', 'handoff/shots/start.png', 'app/page.html', 'app/page.js', 'app/data.json', 'app/icon.svg', 'app/fonts/anybody.ttf', 'app/fonts/OFL.txt', 'results/summary.json',
          'results/protocol.json', 'run_sim.sh', 'run_checks.sh', 'get_data.sh', 'sim/Dockerfile', 'sim/physics.py', 'sim/campaign.py', 'sim/validate.py', 'sim/after.py', 'sim/make_eam.sh',
          'data/work/pool.json', 'data/eam/create_eam.py', 'data/eam/EAM_code', 'data/eam/eamDatabase.py', 'data/eam/Si.sw', 'data/eam/Si.tersoff']
 out = HERE / 'dist/material-finder.zip'

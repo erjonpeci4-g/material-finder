@@ -69,4 +69,4 @@ It downloads, trains, freezes the picks, runs the calculations, scores them and 
 - Metal potential: Zhou, Johnson and Wadley 2004, with chromium from Lin et al. 2008, made by the tool that comes with LAMMPS. The files in `data/eam` are from LAMMPS, GPL 2.
 - Quantum ESPRESSO, LAMMPS, ASE, pymatgen, PyTorch. Font: Anybody, SIL Open Font License.
 
-[EXPLAIN.md](EXPLAIN.md) tells the whole story in plain words. PLAN.md, in the repository, has the decisions and licences.
+PLAN.md, in the repository, has the decisions and licences.
