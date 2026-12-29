@@ -1,0 +1,1343 @@
+{
+ "note": "Real results. Bulk modulus (resistance to squeezing) in GPa. Confirmed = in the best fifth of all allowed mixes in the quantum physics calculation; blind picking gets about 2 of 10. Both the training data and the check are calculations, not measurements. The network does not beat the random forest or simple averaging at picking.",
+ "confirmed_of_10": {
+  "hard": {
+   "net": 9,
+   "forest": 10,
+   "mixture": 9,
+   "lammps": 6,
+   "random": 1
+  },
+  "light": {
+   "net": 7,
+   "forest": 9,
+   "mixture": 6,
+   "lammps": 4,
+   "random": 1
+  },
+  "cheap": {
+   "net": 8,
+   "forest": 8,
+   "mixture": 8,
+   "lammps": 6,
+   "random": 2
+  }
+ },
+ "typical_error_percent": {
+  "against_physics_check": {
+   "net": 4.2,
+   "forest": 6.6,
+   "mixture": 9.9,
+   "lammps": 14.6
+  },
+  "hidden_labelled_alloys": {
+   "network": 3.9,
+   "forest": 6.3,
+   "mixing_rule": 10.7,
+   "lammps": 15.5
+  }
+ },
+ "leakage": {
+  "random_split_flatters_percent": 3.9,
+  "relatives_in_training_flatter_percent": 13.4
+ },
+ "failed": [
+  "CrFe3-221",
+  "ZrCo2-227"
+ ],
+ "if_doubtful_checks_differ": {
+  "as scored": {
+   "hard": {
+    "net": 9,
+    "forest": 10,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 6,
+    "random": 2
+   }
+  },
+  "two failures finished with gentler steps": {
+   "hard": {
+    "net": 9,
+    "forest": 10,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 6,
+    "random": 2
+   }
+  },
+  "and TaCo3 from the five sizes without magnetism": {
+   "hard": {
+    "net": 9,
+    "forest": 10,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 6,
+    "random": 2
+   }
+  },
+  "and every crystal whose magnetism switches on, from five sizes": {
+   "hard": {
+    "net": 9,
+    "forest": 10,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 6,
+    "random": 2
+   }
+  },
+  "and TaCo3 at the dataset value": {
+   "hard": {
+    "net": 8,
+    "forest": 9,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 5,
+    "random": 2
+   }
+  },
+  "and TaCo3 counted as failed": {
+   "hard": {
+    "net": 8,
+    "forest": 9,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 5,
+    "random": 2
+   }
+  },
+  "and all crystals whose magnetism switches on counted as failed": {
+   "hard": {
+    "net": 5,
+    "forest": 6,
+    "mixture": 7,
+    "lammps": 8,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 5,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 4,
+    "forest": 4,
+    "mixture": 5,
+    "lammps": 5,
+    "random": 3
+   }
+  }
+ },
+ "picks": {
+  "hard": [
+   {
+    "formula": "TaW3",
+    "id": "TaW3-225",
+    "network": 292.8,
+    "physics": 277.9,
+    "dataset": 255.0,
+    "confirmed": true
+   },
+   {
+    "formula": "Fe3W",
+    "id": "Fe3W-221",
+    "network": 271.9,
+    "physics": 249.5,
+    "dataset": null,
+    "confirmed": true
+   },
+   {
+    "formula": "Co3W",
+    "id": "Co3W-221",
+    "network": 270.8,
+    "physics": 278.8,
+    "dataset": 272.0,
+    "confirmed": true
+   },
+   {
+    "formula": "Mo3Pt",
+    "id": "Mo3Pt-221",
+    "network": 266.0,
+    "physics": 264.1,
+    "dataset": null,
+    "confirmed": true
+   },
+   {
+    "formula": "Co3Mo",
+    "id": "Co3Mo-221",
+    "network": 244.5,
+    "physics": 262.0,
+    "dataset": 269.0,
+    "confirmed": true
+   },
+   {
+    "formula": "TaCo3",
+    "id": "TaCo3-221",
+    "network": 243.8,
+    "physics": 244.0,
+    "dataset": 147.0,
+    "confirmed": true
+   },
+   {
+    "formula": "CrCo3",
+    "id": "CrCo3-221",
+    "network": 242.6,
+    "physics": 201.7,
+    "dataset": 259.0,
+    "confirmed": false
+   },
+   {
+    "formula": "TaCo2",
+    "id": "TaCo2-227",
+    "network": 237.1,
+    "physics": 237.4,
+    "dataset": 243.0,
+    "confirmed": true
+   },
+   {
+    "formula": "Ta3W",
+    "id": "Ta3W-225",
+    "network": 236.3,
+    "physics": 219.2,
+    "dataset": null,
+    "confirmed": true
+   },
+   {
+    "formula": "Ta3Pt",
+    "id": "Ta3Pt-221",
+    "network": 233.7,
+    "physics": 218.2,
+    "dataset": null,
+    "confirmed": true
+   }
+  ],
+  "light": [
+   {
+    "formula": "TiAl3",
+    "id": "TiAl3-221",
+    "network": 106.9,
+    "physics": 105.9,
+    "dataset": 106.0,
+    "confirmed": true
+   },
+   {
+    "formula": "AlFe",
+    "id": "AlFe-221",
+    "network": 171.8,
+    "physics": 174.8,
+    "dataset": 175.0,
+    "confirmed": true
+   },
+   {
+    "formula": "AlCo",
+    "id": "AlCo-221",
+    "network": 171.3,
+    "physics": 179.5,
+    "dataset": 179.0,
+    "confirmed": true
+   },
+   {
+    "formula": "AlFe3",
+    "id": "AlFe3-225",
+    "network": 189.8,
+    "physics": 158.5,
+    "dataset": 174.0,
+    "confirmed": true
+   },
+   {
+    "formula": "TiCr2",
+    "id": "TiCr2-227",
+    "network": 172.8,
+    "physics": 199.6,
+    "dataset": 199.0,
+    "confirmed": true
+   },
+   {
+    "formula": "CrFe3",
+    "id": "CrFe3-221",
+    "network": 220.1,
+    "physics": null,
+    "dataset": 117.0,
+    "confirmed": false
+   },
+   {
+    "formula": "CrCo3",
+    "id": "CrCo3-221",
+    "network": 242.6,
+    "physics": 201.7,
+    "dataset": 259.0,
+    "confirmed": false
+   },
+   {
+    "formula": "CrFe3",
+    "id": "CrFe3-225",
+    "network": 214.8,
+    "physics": 173.1,
+    "dataset": 184.0,
+    "confirmed": false
+   },
+   {
+    "formula": "AlFe3",
+    "id": "AlFe3-221",
+    "network": 176.7,
+    "physics": 167.7,
+    "dataset": null,
+    "confirmed": true
+   },
+   {
+    "formula": "TiFe",
+    "id": "TiFe-221",
+    "network": 173.2,
+    "physics": 192.9,
+    "dataset": 194.0,
+    "confirmed": true
+   }
+  ],
+  "cheap": [
+   {
+    "formula": "TaW3",
+    "id": "TaW3-225",
+    "network": 292.8,
+    "physics": 277.9,
+    "dataset": 255.0,
+    "confirmed": true
+   },
+   {
+    "formula": "Fe3W",
+    "id": "Fe3W-221",
+    "network": 271.9,
+    "physics": 249.5,
+    "dataset": null,
+    "confirmed": true
+   },
+   {
+    "formula": "Co3W",
+    "id": "Co3W-221",
+    "network": 270.8,
+    "physics": 278.8,
+    "dataset": 272.0,
+    "confirmed": true
+   },
+   {
+    "formula": "Co3Mo",
+    "id": "Co3Mo-221",
+    "network": 244.5,
+    "physics": 262.0,
+    "dataset": 269.0,
+    "confirmed": true
+   },
+   {
+    "formula": "TaCo3",
+    "id": "TaCo3-221",
+    "network": 243.8,
+    "physics": 244.0,
+    "dataset": 147.0,
+    "confirmed": true
+   },
+   {
+    "formula": "CrCo3",
+    "id": "CrCo3-221",
+    "network": 242.6,
+    "physics": 201.7,
+    "dataset": 259.0,
+    "confirmed": false
+   },
+   {
+    "formula": "TaCo2",
+    "id": "TaCo2-227",
+    "network": 237.1,
+    "physics": 237.4,
+    "dataset": 243.0,
+    "confirmed": true
+   },
+   {
+    "formula": "Ta3W",
+    "id": "Ta3W-225",
+    "network": 236.3,
+    "physics": 219.2,
+    "dataset": null,
+    "confirmed": true
+   },
+   {
+    "formula": "ZrW2",
+    "id": "ZrW2-227",
+    "network": 226.8,
+    "physics": 213.1,
+    "dataset": 215.0,
+    "confirmed": true
+   },
+   {
+    "formula": "CrNi3",
+    "id": "CrNi3-221",
+    "network": 220.4,
+    "physics": 190.2,
+    "dataset": 193.0,
+    "confirmed": false
+   }
+  ]
+ },
+ "all_mixes": [
+  {
+   "formula": "Ag3Au",
+   "id": "Ag3Au-221",
+   "network": 96.9,
+   "averaging": 98.51,
+   "lammps": 113.6,
+   "physics": 103.6,
+   "dataset": null
+  },
+  {
+   "formula": "Ag3Pt",
+   "id": "Ag3Pt-221",
+   "network": 119.1,
+   "averaging": 113.39,
+   "lammps": 140.1,
+   "physics": 122.3,
+   "dataset": 120.0
+  },
+  {
+   "formula": "AgAu3",
+   "id": "AgAu3-221",
+   "network": 115.8,
+   "averaging": 122.58,
+   "lammps": 154.8,
+   "physics": 128.5,
+   "dataset": null
+  },
+  {
+   "formula": "AgPt3",
+   "id": "AgPt3-221",
+   "network": 195.6,
+   "averaging": 183.92,
+   "lammps": 254.7,
+   "physics": 203.3,
+   "dataset": 205.0
+  },
+  {
+   "formula": "Al2Au",
+   "id": "Al2Au-225",
+   "network": 97.8,
+   "averaging": 99.34,
+   "lammps": 64.0,
+   "physics": 104.4,
+   "dataset": 105.0
+  },
+  {
+   "formula": "Al2Pd",
+   "id": "Al2Pd-225",
+   "network": 107.3,
+   "averaging": 102.86,
+   "lammps": 75.2,
+   "physics": 109.5,
+   "dataset": 112.0
+  },
+  {
+   "formula": "Al2Pt",
+   "id": "Al2Pt-225",
+   "network": 126.5,
+   "averaging": 120.83,
+   "lammps": 116.2,
+   "physics": 129.3,
+   "dataset": 129.0
+  },
+  {
+   "formula": "Al3Ag",
+   "id": "Al3Ag-221",
+   "network": 82.9,
+   "averaging": 84.31,
+   "lammps": 94.6,
+   "physics": 83.4,
+   "dataset": null
+  },
+  {
+   "formula": "AlCo",
+   "id": "AlCo-221",
+   "network": 171.3,
+   "averaging": 122.01,
+   "lammps": 129.3,
+   "physics": 179.5,
+   "dataset": 179.0
+  },
+  {
+   "formula": "AlCu",
+   "id": "AlCu-221",
+   "network": 113.3,
+   "averaging": 105.04,
+   "lammps": 68.6,
+   "physics": 115.1,
+   "dataset": null
+  },
+  {
+   "formula": "AlCu3",
+   "id": "AlCu3-221",
+   "network": 131.3,
+   "averaging": 121.34,
+   "lammps": 85.7,
+   "physics": 133.0,
+   "dataset": null
+  },
+  {
+   "formula": "AlCu3",
+   "id": "AlCu3-225",
+   "network": 136.9,
+   "averaging": 121.34,
+   "lammps": 117.9,
+   "physics": 133.2,
+   "dataset": 131.0
+  },
+  {
+   "formula": "AlFe",
+   "id": "AlFe-221",
+   "network": 171.8,
+   "averaging": 115.4,
+   "lammps": 86.5,
+   "physics": 174.8,
+   "dataset": 175.0
+  },
+  {
+   "formula": "AlFe3",
+   "id": "AlFe3-221",
+   "network": 176.7,
+   "averaging": 140.79,
+   "lammps": 97.5,
+   "physics": 167.7,
+   "dataset": null
+  },
+  {
+   "formula": "AlFe3",
+   "id": "AlFe3-225",
+   "network": 189.8,
+   "averaging": 140.79,
+   "lammps": 146.3,
+   "physics": 158.5,
+   "dataset": 174.0
+  },
+  {
+   "formula": "AlNi3",
+   "id": "AlNi3-221",
+   "network": 190.7,
+   "averaging": 147.04,
+   "lammps": 110.8,
+   "physics": 183.3,
+   "dataset": 177.0
+  },
+  {
+   "formula": "AlNi3",
+   "id": "AlNi3-225",
+   "network": 192.2,
+   "averaging": 147.04,
+   "lammps": 115.1,
+   "physics": 180.2,
+   "dataset": null
+  },
+  {
+   "formula": "AlPd",
+   "id": "AlPd-221",
+   "network": 142.2,
+   "averaging": 114.28,
+   "lammps": 80.7,
+   "physics": 155.2,
+   "dataset": 156.0
+  },
+  {
+   "formula": "AlPd3",
+   "id": "AlPd3-221",
+   "network": 157.9,
+   "averaging": 134.3,
+   "lammps": 151.6,
+   "physics": 166.3,
+   "dataset": null
+  },
+  {
+   "formula": "AlPt3",
+   "id": "AlPt3-221",
+   "network": 222.0,
+   "averaging": 183.99,
+   "lammps": 242.6,
+   "physics": 225.3,
+   "dataset": 225.0
+  },
+  {
+   "formula": "Co3Mo",
+   "id": "Co3Mo-221",
+   "network": 244.5,
+   "averaging": 227.21,
+   "lammps": 151.6,
+   "physics": 262.0,
+   "dataset": 269.0
+  },
+  {
+   "formula": "Co3Ni",
+   "id": "Co3Ni-221",
+   "network": 210.8,
+   "averaging": 208.45,
+   "lammps": 177.6,
+   "physics": 205.1,
+   "dataset": 205.0
+  },
+  {
+   "formula": "Co3W",
+   "id": "Co3W-221",
+   "network": 270.8,
+   "averaging": 238.31,
+   "lammps": 194.0,
+   "physics": 278.8,
+   "dataset": 272.0
+  },
+  {
+   "formula": "CoNi3",
+   "id": "CoNi3-221",
+   "network": 208.9,
+   "averaging": 201.45,
+   "lammps": 179.2,
+   "physics": 199.1,
+   "dataset": null
+  },
+  {
+   "formula": "CoPd3",
+   "id": "CoPd3-221",
+   "network": 170.3,
+   "averaging": 168.87,
+   "lammps": 202.8,
+   "physics": 172.1,
+   "dataset": null
+  },
+  {
+   "formula": "CoPt3",
+   "id": "CoPt3-221",
+   "network": 230.6,
+   "averaging": 239.99,
+   "lammps": 282.0,
+   "physics": 229.9,
+   "dataset": 221.0
+  },
+  {
+   "formula": "CrCo3",
+   "id": "CrCo3-221",
+   "network": 242.6,
+   "averaging": 223.4,
+   "lammps": 154.3,
+   "physics": 201.7,
+   "dataset": 259.0
+  },
+  {
+   "formula": "CrFe3",
+   "id": "CrFe3-221",
+   "network": 220.1,
+   "averaging": 198.95,
+   "lammps": 79.4,
+   "physics": null,
+   "dataset": 117.0
+  },
+  {
+   "formula": "CrFe3",
+   "id": "CrFe3-225",
+   "network": 214.8,
+   "averaging": 198.95,
+   "lammps": 165.5,
+   "physics": 173.1,
+   "dataset": 184.0
+  },
+  {
+   "formula": "CrNi3",
+   "id": "CrNi3-221",
+   "network": 220.4,
+   "averaging": 212.59,
+   "lammps": 168.9,
+   "physics": 190.2,
+   "dataset": 193.0
+  },
+  {
+   "formula": "CrPd3",
+   "id": "CrPd3-221",
+   "network": 171.8,
+   "averaging": 176.47,
+   "lammps": 162.8,
+   "physics": 154.5,
+   "dataset": 155.0
+  },
+  {
+   "formula": "CrPt3",
+   "id": "CrPt3-221",
+   "network": 232.9,
+   "averaging": 249.32,
+   "lammps": 236.1,
+   "physics": 227.0,
+   "dataset": 231.0
+  },
+  {
+   "formula": "Cu3Au",
+   "id": "Cu3Au-221",
+   "network": 136.1,
+   "averaging": 142.25,
+   "lammps": 104.2,
+   "physics": 143.6,
+   "dataset": 142.0
+  },
+  {
+   "formula": "Cu3Pt",
+   "id": "Cu3Pt-221",
+   "network": 172.4,
+   "averaging": 171.12,
+   "lammps": 161.7,
+   "physics": 169.2,
+   "dataset": 159.0
+  },
+  {
+   "formula": "CuAu3",
+   "id": "CuAu3-221",
+   "network": 131.4,
+   "averaging": 138.4,
+   "lammps": 156.9,
+   "physics": 140.6,
+   "dataset": 143.0
+  },
+  {
+   "formula": "CuPd",
+   "id": "CuPd-221",
+   "network": 154.5,
+   "averaging": 153.31,
+   "lammps": 138.6,
+   "physics": 156.3,
+   "dataset": 141.0
+  },
+  {
+   "formula": "Fe3Ni",
+   "id": "Fe3Ni-221",
+   "network": 195.3,
+   "averaging": 185.67,
+   "lammps": 126.6,
+   "physics": 181.6,
+   "dataset": null
+  },
+  {
+   "formula": "Fe3Ni",
+   "id": "Fe3Ni-225",
+   "network": 192.6,
+   "averaging": 185.67,
+   "lammps": 157.3,
+   "physics": 181.8,
+   "dataset": 194.0
+  },
+  {
+   "formula": "Fe3Pd",
+   "id": "Fe3Pd-221",
+   "network": 172.3,
+   "averaging": 174.89,
+   "lammps": 140.6,
+   "physics": 167.9,
+   "dataset": 163.0
+  },
+  {
+   "formula": "Fe3Pt",
+   "id": "Fe3Pt-221",
+   "network": 195.7,
+   "averaging": 200.29,
+   "lammps": 159.4,
+   "physics": 182.1,
+   "dataset": 180.0
+  },
+  {
+   "formula": "Fe3W",
+   "id": "Fe3W-221",
+   "network": 271.9,
+   "averaging": 214.12,
+   "lammps": 161.4,
+   "physics": 249.5,
+   "dataset": null
+  },
+  {
+   "formula": "FeCo",
+   "id": "FeCo-221",
+   "network": 193.3,
+   "averaging": 196.01,
+   "lammps": 188.3,
+   "physics": 194.8,
+   "dataset": 189.0
+  },
+  {
+   "formula": "FeCo3",
+   "id": "FeCo3-221",
+   "network": 205.9,
+   "averaging": 203.72,
+   "lammps": 160.6,
+   "physics": 210.9,
+   "dataset": 183.0
+  },
+  {
+   "formula": "FeNi3",
+   "id": "FeNi3-221",
+   "network": 205.7,
+   "averaging": 193.65,
+   "lammps": 158.3,
+   "physics": 194.6,
+   "dataset": 203.0
+  },
+  {
+   "formula": "FePd3",
+   "id": "FePd3-221",
+   "network": 167.0,
+   "averaging": 164.16,
+   "lammps": 195.4,
+   "physics": 170.8,
+   "dataset": 174.0
+  },
+  {
+   "formula": "Mg3Al",
+   "id": "Mg3Al-221",
+   "network": 44.7,
+   "averaging": 43.63,
+   "lammps": 43.8,
+   "physics": 44.4,
+   "dataset": 32.0
+  },
+  {
+   "formula": "Mg3Al",
+   "id": "Mg3Al-225",
+   "network": 46.1,
+   "averaging": 43.63,
+   "lammps": 61.4,
+   "physics": 43.0,
+   "dataset": null
+  },
+  {
+   "formula": "Mg3Zr",
+   "id": "Mg3Zr-221",
+   "network": 46.8,
+   "averaging": 47.59,
+   "lammps": 77.3,
+   "physics": 54.6,
+   "dataset": null
+  },
+  {
+   "formula": "MgAg",
+   "id": "MgAg-221",
+   "network": 58.9,
+   "averaging": 54.49,
+   "lammps": 75.0,
+   "physics": 64.4,
+   "dataset": 65.0
+  },
+  {
+   "formula": "MgAg3",
+   "id": "MgAg3-221",
+   "network": 73.4,
+   "averaging": 67.53,
+   "lammps": 83.9,
+   "physics": 78.3,
+   "dataset": null
+  },
+  {
+   "formula": "MgAu",
+   "id": "MgAu-221",
+   "network": 79.1,
+   "averaging": 67.8,
+   "lammps": 97.2,
+   "physics": 82.7,
+   "dataset": 79.0
+  },
+  {
+   "formula": "MgAu3",
+   "id": "MgAu3-221",
+   "network": 109.9,
+   "averaging": 91.61,
+   "lammps": 129.8,
+   "physics": 114.0,
+   "dataset": null
+  },
+  {
+   "formula": "MgCu2",
+   "id": "MgCu2-227",
+   "network": 97.8,
+   "averaging": 75.65,
+   "lammps": 105.8,
+   "physics": 92.9,
+   "dataset": 94.0
+  },
+  {
+   "formula": "MgNi",
+   "id": "MgNi-221",
+   "network": 87.6,
+   "averaging": 69.11,
+   "lammps": 89.7,
+   "physics": 89.8,
+   "dataset": null
+  },
+  {
+   "formula": "MgPd",
+   "id": "MgPd-221",
+   "network": 88.7,
+   "averaging": 70.0,
+   "lammps": 98.4,
+   "physics": 94.2,
+   "dataset": null
+  },
+  {
+   "formula": "MgPd3",
+   "id": "MgPd3-221",
+   "network": 129.7,
+   "averaging": 97.68,
+   "lammps": 129.5,
+   "physics": 130.8,
+   "dataset": 140.0
+  },
+  {
+   "formula": "MgPt3",
+   "id": "MgPt3-221",
+   "network": 195.1,
+   "averaging": 132.18,
+   "lammps": 213.2,
+   "physics": 186.8,
+   "dataset": 182.0
+  },
+  {
+   "formula": "MgZr",
+   "id": "MgZr-221",
+   "network": 66.9,
+   "averaging": 59.55,
+   "lammps": 123.8,
+   "physics": 71.1,
+   "dataset": null
+  },
+  {
+   "formula": "MgZr3",
+   "id": "MgZr3-221",
+   "network": 83.5,
+   "averaging": 74.05,
+   "lammps": 106.8,
+   "physics": 80.6,
+   "dataset": null
+  },
+  {
+   "formula": "Mo3Pt",
+   "id": "Mo3Pt-221",
+   "network": 266.0,
+   "averaging": 258.2,
+   "lammps": 115.8,
+   "physics": 264.1,
+   "dataset": null
+  },
+  {
+   "formula": "Ni3Pt",
+   "id": "Ni3Pt-221",
+   "network": 219.3,
+   "averaging": 212.89,
+   "lammps": 210.0,
+   "physics": 208.8,
+   "dataset": 206.0
+  },
+  {
+   "formula": "NiAu3",
+   "id": "NiAu3-221",
+   "network": 134.9,
+   "averaging": 145.71,
+   "lammps": 164.3,
+   "physics": 151.6,
+   "dataset": 147.0
+  },
+  {
+   "formula": "NiPt3",
+   "id": "NiPt3-221",
+   "network": 233.2,
+   "averaging": 237.01,
+   "lammps": 264.6,
+   "physics": 234.0,
+   "dataset": null
+  },
+  {
+   "formula": "Pd3Au",
+   "id": "Pd3Au-221",
+   "network": 157.3,
+   "averaging": 153.17,
+   "lammps": 180.7,
+   "physics": 163.1,
+   "dataset": 176.0
+  },
+  {
+   "formula": "PdAu3",
+   "id": "PdAu3-221",
+   "network": 131.4,
+   "averaging": 141.8,
+   "lammps": 172.4,
+   "physics": 147.8,
+   "dataset": 142.0
+  },
+  {
+   "formula": "Ta3Pt",
+   "id": "Ta3Pt-221",
+   "network": 233.7,
+   "averaging": 204.75,
+   "lammps": 117.5,
+   "physics": 218.2,
+   "dataset": null
+  },
+  {
+   "formula": "Ta3Pt",
+   "id": "Ta3Pt-225",
+   "network": 232.6,
+   "averaging": 204.75,
+   "lammps": 183.2,
+   "physics": 218.8,
+   "dataset": null
+  },
+  {
+   "formula": "Ta3W",
+   "id": "Ta3W-225",
+   "network": 236.3,
+   "averaging": 214.75,
+   "lammps": 218.4,
+   "physics": 219.2,
+   "dataset": null
+  },
+  {
+   "formula": "TaCo2",
+   "id": "TaCo2-227",
+   "network": 237.1,
+   "averaging": 203.59,
+   "lammps": 190.8,
+   "physics": 237.4,
+   "dataset": 243.0
+  },
+  {
+   "formula": "TaCo3",
+   "id": "TaCo3-221",
+   "network": 243.8,
+   "averaging": 205.36,
+   "lammps": 225.2,
+   "physics": 244.0,
+   "dataset": 147.0
+  },
+  {
+   "formula": "TaCr2",
+   "id": "TaCr2-227",
+   "network": 215.7,
+   "averaging": 227.93,
+   "lammps": 342.4,
+   "physics": 242.9,
+   "dataset": 242.0
+  },
+  {
+   "formula": "TaTi3",
+   "id": "TaTi3-221",
+   "network": 137.0,
+   "averaging": 130.44,
+   "lammps": 109.5,
+   "physics": 128.4,
+   "dataset": null
+  },
+  {
+   "formula": "TaTi3",
+   "id": "TaTi3-225",
+   "network": 138.5,
+   "averaging": 130.44,
+   "lammps": 133.7,
+   "physics": 128.2,
+   "dataset": null
+  },
+  {
+   "formula": "TaW3",
+   "id": "TaW3-225",
+   "network": 292.8,
+   "averaging": 266.89,
+   "lammps": 278.8,
+   "physics": 277.9,
+   "dataset": 255.0
+  },
+  {
+   "formula": "TiAl3",
+   "id": "TiAl3-221",
+   "network": 106.9,
+   "averaging": 89.98,
+   "lammps": 57.1,
+   "physics": 105.9,
+   "dataset": 106.0
+  },
+  {
+   "formula": "TiCo",
+   "id": "TiCo-221",
+   "network": 166.0,
+   "averaging": 144.55,
+   "lammps": 129.1,
+   "physics": 163.2,
+   "dataset": 163.0
+  },
+  {
+   "formula": "TiCo2",
+   "id": "TiCo2-227",
+   "network": 187.5,
+   "averaging": 160.46,
+   "lammps": 159.7,
+   "physics": 157.1,
+   "dataset": 168.0
+  },
+  {
+   "formula": "TiCo3",
+   "id": "TiCo3-221",
+   "network": 198.1,
+   "averaging": 170.19,
+   "lammps": 154.8,
+   "physics": 195.5,
+   "dataset": 194.0
+  },
+  {
+   "formula": "TiCr2",
+   "id": "TiCr2-227",
+   "network": 172.8,
+   "averaging": 181.56,
+   "lammps": 237.5,
+   "physics": 199.6,
+   "dataset": 199.0
+  },
+  {
+   "formula": "TiCu",
+   "id": "TiCu-221",
+   "network": 131.3,
+   "averaging": 125.06,
+   "lammps": 115.5,
+   "physics": 131.0,
+   "dataset": 128.0
+  },
+  {
+   "formula": "TiFe",
+   "id": "TiFe-221",
+   "network": 173.2,
+   "averaging": 136.87,
+   "lammps": 140.9,
+   "physics": 192.9,
+   "dataset": 194.0
+  },
+  {
+   "formula": "TiNi",
+   "id": "TiNi-221",
+   "network": 161.8,
+   "averaging": 140.39,
+   "lammps": 128.8,
+   "physics": 159.9,
+   "dataset": 160.0
+  },
+  {
+   "formula": "TiPd",
+   "id": "TiPd-221",
+   "network": 148.1,
+   "averaging": 133.17,
+   "lammps": 150.2,
+   "physics": 152.7,
+   "dataset": null
+  },
+  {
+   "formula": "TiPd3",
+   "id": "TiPd3-221",
+   "network": 176.8,
+   "averaging": 145.48,
+   "lammps": 143.1,
+   "physics": 180.9,
+   "dataset": 178.0
+  },
+  {
+   "formula": "TiPt3",
+   "id": "TiPt3-221",
+   "network": 229.7,
+   "averaging": 199.11,
+   "lammps": 217.2,
+   "physics": 235.9,
+   "dataset": 237.0
+  },
+  {
+   "formula": "Zr3Al",
+   "id": "Zr3Al-221",
+   "network": 104.3,
+   "averaging": 91.81,
+   "lammps": 87.2,
+   "physics": 99.8,
+   "dataset": 101.0
+  },
+  {
+   "formula": "ZrAl3",
+   "id": "ZrAl3-221",
+   "network": 103.2,
+   "averaging": 86.4,
+   "lammps": 64.8,
+   "physics": 102.7,
+   "dataset": 100.0
+  },
+  {
+   "formula": "ZrCo",
+   "id": "ZrCo-221",
+   "network": 143.1,
+   "averaging": 122.8,
+   "lammps": 134.3,
+   "physics": 139.3,
+   "dataset": 131.0
+  },
+  {
+   "formula": "ZrCo2",
+   "id": "ZrCo2-227",
+   "network": 176.0,
+   "averaging": 139.64,
+   "lammps": 162.2,
+   "physics": null,
+   "dataset": 164.0
+  },
+  {
+   "formula": "ZrCr2",
+   "id": "ZrCr2-227",
+   "network": 160.0,
+   "averaging": 156.65,
+   "lammps": 386.9,
+   "physics": 180.2,
+   "dataset": 181.0
+  },
+  {
+   "formula": "ZrCu",
+   "id": "ZrCu-221",
+   "network": 120.7,
+   "averaging": 108.85,
+   "lammps": 110.8,
+   "physics": 118.5,
+   "dataset": 117.0
+  },
+  {
+   "formula": "ZrFe2",
+   "id": "ZrFe2-227",
+   "network": 159.8,
+   "averaging": 130.63,
+   "lammps": 210.5,
+   "physics": 146.6,
+   "dataset": 147.0
+  },
+  {
+   "formula": "ZrMo2",
+   "id": "ZrMo2-227",
+   "network": 186.0,
+   "averaging": 169.74,
+   "lammps": 227.2,
+   "physics": 189.1,
+   "dataset": 192.0
+  },
+  {
+   "formula": "ZrNi2",
+   "id": "ZrNi2-227",
+   "network": 167.9,
+   "averaging": 134.64,
+   "lammps": 150.1,
+   "physics": 166.7,
+   "dataset": 164.0
+  },
+  {
+   "formula": "ZrPd",
+   "id": "ZrPd-221",
+   "network": 136.9,
+   "averaging": 116.32,
+   "lammps": 158.0,
+   "physics": 140.6,
+   "dataset": null
+  },
+  {
+   "formula": "ZrPd3",
+   "id": "ZrPd3-221",
+   "network": 168.0,
+   "averaging": 133.65,
+   "lammps": 157.5,
+   "physics": 171.6,
+   "dataset": 151.0
+  },
+  {
+   "formula": "ZrPt3",
+   "id": "ZrPt3-221",
+   "network": 216.4,
+   "averaging": 178.19,
+   "lammps": 138.6,
+   "physics": 222.2,
+   "dataset": 228.0
+  },
+  {
+   "formula": "ZrW2",
+   "id": "ZrW2-227",
+   "network": 226.8,
+   "averaging": 185.19,
+   "lammps": 220.6,
+   "physics": 213.1,
+   "dataset": 215.0
+  }
+ ]
+}

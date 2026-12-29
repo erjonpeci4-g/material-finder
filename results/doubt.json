@@ -1,0 +1,201 @@
+{
+ "magnetism_switches_on": {
+  "Co3Mo-221": {
+   "all_seven": 262.0,
+   "five_sizes": 264.3
+  },
+  "Co3W-221": {
+   "all_seven": 278.8,
+   "five_sizes": 278.5
+  },
+  "CrCo3-221": {
+   "all_seven": 201.7,
+   "five_sizes": 191.4
+  },
+  "TaCo2-227": {
+   "all_seven": 237.4,
+   "five_sizes": 237.8
+  },
+  "TaCo3-221": {
+   "all_seven": 244.0,
+   "five_sizes": 248.5
+  },
+  "TiCo2-227": {
+   "all_seven": 157.1,
+   "five_sizes": 167.2
+  }
+ },
+ "TaCo3": {
+  "all_seven": 244.026603693574,
+  "five_without_magnetism": {
+   "V0": 47.94001062435819,
+   "K": 248.50618915918415,
+   "K1": 4.6135189622039166,
+   "rms_meV": 0.013322565530744783
+  },
+  "dataset": 146.99999999999997
+ },
+ "scores": {
+  "as scored": {
+   "hard": {
+    "net": 9,
+    "forest": 10,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 6,
+    "random": 2
+   }
+  },
+  "two failures finished with gentler steps": {
+   "hard": {
+    "net": 9,
+    "forest": 10,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 6,
+    "random": 2
+   }
+  },
+  "and TaCo3 from the five sizes without magnetism": {
+   "hard": {
+    "net": 9,
+    "forest": 10,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 6,
+    "random": 2
+   }
+  },
+  "and every crystal whose magnetism switches on, from five sizes": {
+   "hard": {
+    "net": 9,
+    "forest": 10,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 6,
+    "random": 2
+   }
+  },
+  "and TaCo3 at the dataset value": {
+   "hard": {
+    "net": 8,
+    "forest": 9,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 5,
+    "random": 2
+   }
+  },
+  "and TaCo3 counted as failed": {
+   "hard": {
+    "net": 8,
+    "forest": 9,
+    "mixture": 9,
+    "lammps": 6,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 6,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 8,
+    "forest": 8,
+    "mixture": 8,
+    "lammps": 5,
+    "random": 2
+   }
+  },
+  "and all crystals whose magnetism switches on counted as failed": {
+   "hard": {
+    "net": 5,
+    "forest": 6,
+    "mixture": 7,
+    "lammps": 8,
+    "random": 1
+   },
+   "light": {
+    "net": 7,
+    "forest": 9,
+    "mixture": 5,
+    "lammps": 4,
+    "random": 1
+   },
+   "cheap": {
+    "net": 4,
+    "forest": 4,
+    "mixture": 5,
+    "lammps": 5,
+    "random": 3
+   }
+  }
+ }
+}

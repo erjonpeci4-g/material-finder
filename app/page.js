@@ -66,7 +66,7 @@ function bench() {
     x.fillStyle = INK; x.fillRect(X - w/2, head - 12, w, 12); x.fillRect(X - w*.14, top, w*.28, Math.max(0, head - top - 12));
     x.textAlign = 'center'; x.font = `800 ${cols === 6 ? 15 : 20}px Anybody`; x.fillText(short(d), X, floor + (cols === 6 ? 25 : 38));
     x.font = `500 ${cols === 6 ? 10.5 : 14}px Anybody`;
-    x.fillText(force > 29.9 ? `shrinks ${lost(d)}` : i > 9 ? (d.id === 'Al' ? 'aluminium' : 'softest') : best.has(d.id) ? 'confirmed' : 'missed', X, floor + (cols === 6 ? 41 : 58));
+    x.fillText(force > 29.9 ? `shrinks ${lost(d)}` : i > 9 ? (d.id === 'Al' ? 'aluminium' : 'softest') : best.has(d.id) ? 'confirmed' : d.physics ? 'missed' : 'unfinished', X, floor + (cols === 6 ? 41 : 58));
     spots.push([X - step/2, top, step, tall, d]);
   });
 }
@@ -93,7 +93,8 @@ function show() {
     (a ? `<i class="hollow" style="left:${at(a)}%"></i><div class="a" style="left:${Math.max(12, Math.min(88, at(a)))}%">AI's guess <b>${num(a)}</b></div>` : '');
   const off = a && p && Math.round(100 * (a / p - 1)), unit = ` The scale is stiffness in ${w.unit}.`;
   $('say').textContent = (!a ? 'Many everyday things are made of it, from cans to bicycles.' : !p ? 'The physics check did not finish for this mix.' :
-    `Number ${order.indexOf(d) + 1} of ${order.length} in the physics check. The guess was ${off === 0 ? 'less than 1% off' : Math.abs(off) + '% too ' + (off > 0 ? 'high' : 'low')}.`) + unit;
+    `Number ${order.indexOf(d) + 1} of ${order.length} in the physics check. The guess was ${off === 0 ? 'less than 1% off' : Math.abs(off) + '% too ' + (off > 0 ? 'high' : 'low')}.`) +
+    (d.physics && d.known && Math.abs(d.known / d.physics - 1) > .2 ? ` The open dataset says ${num(d.known)} GPa for this mix and this check says ${num(d.physics)}, so treat it with care.` : '') + unit;
   document.querySelectorAll('#wishes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === wish));
   paint();
 }

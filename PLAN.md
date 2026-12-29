@@ -54,5 +54,37 @@ Cutoff 40 Ry (320 Ry for the charge), k-spacing 0.20 per angstrom, cold smearing
 - LAMMPS also picks ten per wish, frozen with the others.
 - Eleven non-cubic alloys of the family first crashed LAMMPS because their axes were left-handed. Fixed, with a test. Two still fail and are counted as failed.
 
-## Where this stands (28 December 2026)
-Picks frozen in `results/protocol.json`. The check runs with `sh run_checks.sh` (turns of 85 minutes, resumable, `results/qe.log`). Then `python -m ml.score`, tests, README.md, SKILLS.md, EXPLAIN.md, handoff/, repeat run, zip.
+## Results, scored once on 28 December 2026
+The picks were committed as `c796379` before any candidate was calculated. All numbers: `results/summary.json`.
+
+| Confirmed of 10 | Network | Forest | Averaging | LAMMPS | Random | Chance |
+|---|---|---|---|---|---|---|
+| hard (98 allowed, best 20) | 9 | 10 | 9 | 6 | 1 | 2 |
+| light (98, best 20) | 7 | 9 | 6 | 4 | 1 | 2 |
+| cheap (55, best 11) | 8 | 8 | 8 | 6 | 2 | 2 |
+
+| Typical error | Network | Forest | Averaging | LAMMPS |
+|---|---|---|---|---|
+| Against the physics check, 96 crystals | 4.2% | 6.6% | 9.9% | 14.6% |
+| Against the dataset, 293 hidden alloys | 3.9% | 6.3% | 10.7% | 15.5% |
+
+- The network beats chance (blind picking does this well about once in a million for *hard*). It does not beat the forest or the average at picking. Its numbers are closer; the 95% range of that gain on the 293 alloys excludes zero.
+- The random draw was a little unlucky: 2 of 10 is what blind picking gives on average.
+- Physics check against the dataset, 67 crystals with both: typically 1.7% apart.
+- Flattery: random split 3.9% (network) and 6.3% (forest) on 10,637 crystals; relatives in training 13.4% on the family.
+- Misses: CrCo3, CrFe3 (two forms) and CrNi3. All contain chromium and all were guessed too high.
+- Failed calculations: CrFe3-221 and ZrCo2-227, counted as not confirmed (rule 5).
+
+## Follow-up, done after scoring. It does not change the score
+`sim/after.py`, `ml/doubt.py`, `results/after.json`, `results/doubt.json`.
+- Both failures finished with gentler steps: CrFe3 100 GPa (the network said 220) and ZrCo2 147. Scores stay the same.
+- Chromium started pointing against the other metal went back to the same energies, within 0.001 meV per atom. Orders that need a larger cell were not tried.
+- Six crystals become magnetic inside the seven sizes. The worst is TaCo3: 244 GPa here, 147 in the dataset. Fitted only on the five sizes without magnetism it gives 249 with a far smoother curve. Fitting all six from five sizes leaves every score the same.
+- A strongly magnetic start did not finish for TaCo3 and gave a rough curve for CrCo3, so those two stay open. If TaCo3 is wrong or left out, *hard* becomes network 8, forest 9, average 9, LAMMPS 6.
+- If all six were counted as failed, *hard* would be network 5, forest 6, average 7, LAMMPS 8. That is a harsh reading, because five of the six curves are fine around the resting size, but it shows how much of the top depends on cobalt alloys.
+- One finished crystal (AlNi3) calculated again from nothing: same energies.
+- Training repeated: 0.06121 against 0.06195, tolerance 0.002 set beforehand.
+
+## Where this stands (29 December 2026)
+Finished: app, checks, follow-up, tests, documents, handoff, zip. `sh rebuild.sh` runs everything.
+Not done: magnetic orders in larger cells, and any laboratory comparison. Nobody outside the project has tried the app yet.
