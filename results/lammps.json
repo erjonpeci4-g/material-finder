@@ -2615,9 +2615,6 @@
 "K1": 6.5881,
 "rms_meV": 0.1189
 },
-"k1716": {
-"error": "ValueError: the minimum is outside the volumes tried"
-},
 "k1908": {
 "V0": 413.8441,
 "K": 112.329,
@@ -2648,9 +2645,6 @@
 "K1": 3.4132,
 "rms_meV": 0.1682
 },
-"k7058": {
-"error": "ValueError: energy has no minimum here"
-},
 "k7241": {
 "V0": 265.3928,
 "K": 159.6588,
@@ -2680,5 +2674,11 @@
 "K": 70.5847,
 "K1": 4.9305,
 "rms_meV": 0.2676
+},
+"k1716": {
+"error": "ValueError: the minimum is outside the volumes tried"
+},
+"k7058": {
+"error": "ValueError: energy has no minimum here"
 }
 }

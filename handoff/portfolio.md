@@ -8,8 +8,8 @@
 
 | Number | Comparison | Material Finder | How it was measured |
 |---|---|---|---|
-| Picks confirmed, "hard to squeeze" | about 2 of 10 for blind picking (this random draw: 1) | **9 of 10** | Picks saved in Git first, then all 98 mixes calculated with Quantum ESPRESSO. Confirmed = best fifth |
-| Typical error on alloys it never saw | 6.3% random forest, 10.7% averaging the two metals | **3.9%** | 293 labelled alloys, all related ones removed from training, scored once |
+| Picks confirmed, "hard to squeeze" | about 2 of 10 for blind picking (this random draw: 1) | **9 of 10** | Picks saved in Git first, then 98 mixes calculated with Quantum ESPRESSO. 96 finished, the other two count as not confirmed. Confirmed = best fifth |
+| Typical error on alloys it never saw | 6.3% random forest, 10.7% averaging the two metals | **3.9%** | 293 labelled alloys. Every mix made only of the 16 metals was removed from training, the pure metals stayed. Scored once |
 | What the usual shortcut hides | | **13%** | How much smaller the same error looks when related alloys are allowed into training |
 
 ## Say this next to the numbers

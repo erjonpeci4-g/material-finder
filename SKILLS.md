@@ -9,7 +9,7 @@
 | ASE | `sim/physics.py` | One definition of each crystal and its seven sizes for both simulators |
 | pymatgen | `ml/data.py`, `ml/features.py` | Found the 98 crystals whose atoms are fixed by symmetry, and built every neighbour graph |
 | PyTorch graph network, written from its parts | `ml/model.py`, `ml/train.py` | Typical error on alloys it never saw: 3.9%, against 6.3% for a random forest and 10.7% for averaging the metals |
-| Ruling out leakage | `ml/data.py`, `tests/test_honest.py` | 350 related alloys taken out of training. A test fails if one chemical system is shared |
+| Ruling out leakage | `ml/data.py`, `tests/test_honest.py` | 350 mixes made only of the 16 metals taken out of training, pure metals kept. A test fails if one chemical system is shared |
 | Measuring what leakage does | `ml/train.py` (`leaked`, `random`), `ml/score.py` | Error looks 13% smaller with relatives in training, 4% smaller with a random split of everything |
 | Choosing before checking | `results/protocol.json`, commit `c796379` | Picks, rivals and pass rule fixed before the first candidate was calculated |
 | Strong baselines | `ml/baseline.py`, `ml/choose.py` | They showed that the network does not pick better than a random forest or an average |

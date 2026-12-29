@@ -86,5 +86,5 @@ The picks were committed as `c796379` before any candidate was calculated. All n
 - Training repeated: 0.06121 against 0.06195, tolerance 0.002 set beforehand.
 
 ## Where this stands (29 December 2026)
-Finished: app, checks, follow-up, tests, documents, handoff, zip. `sh rebuild.sh` runs everything.
+Finished: app, checks, follow-up, tests, documents, handoff, zip. `sh rebuild.sh` runs everything. It was tested on 29 December with the trained networks and the quantum results kept (10 minutes): same scores, 20 tests passed. The training and the quantum part were each repeated separately, for one network and one crystal, not in one run from nothing.
 Not done: magnetic orders in larger cells, and any laboratory comparison. Nobody outside the project has tried the app yet.

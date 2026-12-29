@@ -35,7 +35,7 @@ A pick is **confirmed** when the physics calculation puts it in the best fifth o
 
 ## How it works
 1. **pymatgen** finds cubic two-metal crystals whose atoms are held in place by symmetry, and builds each crystal's neighbour graph.
-2. **PyTorch**: a graph network predicts the bulk modulus (resistance to squeezing). It is trained on 10,637 crystals, with every alloy made only of the 16 metals removed.
+2. **PyTorch**: a graph network predicts the bulk modulus (resistance to squeezing). It is trained on 10,637 crystals, with every mix made only of the 16 metals removed. The pure metals stay in.
 3. **ASE** changes the size of each crystal in seven steps.
 4. **LAMMPS** and **Quantum ESPRESSO** calculate the energy at each size. The curve gives the bulk modulus.
 

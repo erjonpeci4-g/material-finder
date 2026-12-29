@@ -1,7 +1,7 @@
 # Material Finder, explained from zero
 
 ## What it does
-Mix two metals and the atoms can line up in a regular pattern. That pattern is a crystal, and every mix has its own stiffness. Finding the stiffness normally takes a slow physics calculation or a laboratory. This project trains a neural network to guess it in a blink, lets the network pick its ten best out of 98 mixes it has never seen, and then runs the slow calculation on all 98 to see whether the picks were right.
+Mix two metals and the atoms can line up in a regular pattern. That pattern is a crystal, and every mix has its own stiffness. Finding the stiffness normally takes a slow physics calculation or a laboratory. This project trains a neural network to guess it in a blink, lets the network pick its ten best out of 98 mixes it has never seen, and then runs the slow calculation on all 98 (two did not finish) to see whether the picks were right.
 
 The property is the **bulk modulus**: how hard a material pushes back when squeezed from every side. The unit is GPa. Aluminium is about 78, tungsten about 300.
 
@@ -16,13 +16,13 @@ Both simulators are used the same way: make the crystal a little smaller and a l
 
 ## How it was kept honest
 1. **Known answers first.** Silicon, aluminium, copper, nickel, tungsten and platinum were calculated and compared with published values before anything new.
-2. **No relatives in the training data.** All 350 labelled crystals made only of these 16 metals were removed before training. If the network had seen one mix of nickel and aluminium, guessing another would prove little.
+2. **No relatives in the training data.** All 350 labelled mixes made only of these 16 metals were removed before training. The pure metals stayed in: 33 crystals such as plain nickel or plain tungsten. If the network had seen one mix of nickel and aluminium, guessing another would prove little.
 3. **The shortcut was measured.** The usual way is to split the data at random. I ran both ways to show how much better the random way makes a model look.
 4. **The rules came first.** The picks, the comparison groups and the meaning of "confirmed" were saved in Git before the first candidate was calculated.
 5. **Rivals.** A random draw, a simple average of the two pure metals, a random forest and LAMMPS all had to pick ten as well.
 
 ## What came out
-98 mixes were calculated, about 24 processor-hours in total. A pick counts as confirmed when it lands in the best fifth, so blind picking gets about 2 of 10.
+The calculation was run on 98 mixes, about 24 processor-hours in total. 96 finished; the other two count as not confirmed. A pick counts as confirmed when it lands in the best fifth, so blind picking gets about 2 of 10.
 
 | Who picked | Hard to squeeze | Hard but light | Hard, no precious metals | Its guesses are typically off by |
 |---|---|---|---|---|
@@ -54,9 +54,9 @@ Both simulators are used the same way: make the crystal a little smaller and a l
 - Magnetic mixes were calculated with all atoms pointing the same way. Some, especially with chromium, may prefer another order.
 
 ## Ten questions you may be asked
-1. **What did you build?** A search for metal mixes that are hard to squeeze. A network ranks 98 crystals it never saw, and a quantum calculation checks all of them.
+1. **What did you build?** A search for metal mixes that are hard to squeeze. A network ranks 98 crystals it never saw, and a quantum calculation checks them. 96 of the 98 finished.
 2. **Did the AI win?** Against chance, clearly: 9 of 10 against about 2. Against simple methods, no, not at picking. Its numbers were closer: 4% off against 7% and 10%.
-3. **What is data leakage, and where was the risk?** When the test is secretly easier because the training data holds near-copies. Here that means other mixes of the same metals. I removed all 350 of them, and a test checks that none are left.
+3. **What is data leakage, and where was the risk?** When the test is secretly easier because the training data holds near-copies. Here that means other mixes of the same metals. I removed all 350 of them, kept only the pure metals, and a test checks that no mix is left.
 4. **How much does a random split flatter?** 4% on the whole dataset, 13% on this family. The size depends on how many close relatives there are.
 5. **Why keep a baseline if you have a network?** Without the simple average I would have claimed that 9 of 10 was the network's doing.
 6. **Why write the rules first?** Otherwise I could choose the pass mark that makes my picks look good. The Git history shows the picks were saved before the first candidate was calculated.
