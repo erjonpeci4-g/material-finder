@@ -112,9 +112,9 @@ function setWish(w) {
   $('ask').textContent = WISH[w].ask;
   const s = data.score[w];
   $('verdict').textContent = `${s.net} of the AI's 10 picks were confirmed`;
-  $('how').textContent = `All ${pool.length} mixes were calculated with quantum physics. A pick is confirmed when it lands in the best ${best.size}. The AI had never seen a mix of these metals. This is a calculation, not a laboratory test, and the AI learned from calculations of the same kind.`;
-  $('race').innerHTML = [['The AI', s.net], ['Averaging the two metals', s.mixture], ['Fast simulation', s.lammps], ['Picked at random', s.random]].map(([t, v]) =>
-    `<span>${t}</span><span class="dots" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<i class="${i < v ? 'y' : ''}"></i>`).join('')}</span><b>${v} of 10</b>`).join('');
+  $('how').textContent = `All ${pool.length} mixes were calculated with quantum physics. A pick is confirmed when it lands in the best ${best.size}. The AI had never seen a crystal made only of these 16 metals. This is a calculation, not a laboratory test, and the AI learned from calculations of the same kind.`;
+  $('race').innerHTML = [['The AI', 'net'], ['Simpler AI (random forest)', 'forest'], ['Averaging the two metals', 'mixture'], ['Fast simulation', 'lammps'], ['Picked at random', 'random']].map(([t, m]) => [t, s[m], data.off[m]]).map(([t, v, o]) =>
+    `<span>${t}</span><span class="dots" aria-hidden="true">${Array.from({length: 10}, (_, i) => `<i class="${i < v ? 'y' : ''}"></i>`).join('')}</span><b>${v} of 10</b><span class="off">${o ? `guesses typically ${Math.round(o)}% off` : 'no guess'}</span>`).join('');
   list(); show();
 }
 function turning(c) {

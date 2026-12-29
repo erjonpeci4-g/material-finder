@@ -124,5 +124,6 @@ if __name__ == '__main__':
     al = json.loads((ROOT / 'results/validation/qe_known.json').read_text())['Al']
     app['aluminium'] = dict(K=round(al['K'], 1), K1=round(al['K1'], 2))
     app['score'] = {g: w['confirmed'] for g, w in c['wishes'].items()}
+    app['off'] = {m: v['typical_percent'] for m, v in c['distance_from_physics'].items()}
     (ROOT / 'app/data.json').write_text(json.dumps(app))
     print(json.dumps(out, indent=1))
