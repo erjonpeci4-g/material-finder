@@ -1,0 +1,165 @@
+TaW3-225 277.9 1135.5 s
+Fe3W-221 249.5 2034.2 s
+Co3W-221 278.8 844.9 s
+Mo3Pt-221 264.1 232.8 s
+Co3Mo-221 262.0 812.5 s
+TaCo3-221 244.0 1516.4 s
+CrCo3-221 201.7 1666.5 s
+TaCo2-227 237.4 2391.4 s
+Ta3W-225 219.2 430.3 s
+Ta3Pt-221 218.2 304.9 s
+AgAu3-221 128.5 345.0 s
+Al3Ag-221 83.4 147.0 s
+AlNi3-225 180.2 1376.4 s
+Cu3Pt-221 169.2 453.2 s
+CuAu3-221 140.6 721.3 s
+CuPd-221 156.3 102.2 s
+FeNi3-221 194.6 1100.4 s
+MgZr3-221 80.6 803.4 s
+NiPt3-221 234.0 2148.8 s
+TiCo-221 163.2 952.7 s
+CrPt3-221 227.0 2195.1 s
+CoPt3-221 229.9 1534.4 s
+TaCr2-227 242.9 3189.2 s
+Ta3Pt-225 218.8 471.20000000000005 s
+ZrCr2-227 180.2 2069.4 s
+AgPt3-221 203.3 271.8 s
+AlPt3-221 225.3 207.0 s
+TiCr2-227 199.6 5133.6 s
+ZrMo2-227 189.1 2180.7 s
+TiAl3-221 105.9 243.4 s
+AlFe-221 174.8 660.9 s
+AlCo-221 179.5 637.2 s
+AlFe3-225 158.5 1251.7 s
+Traceback (most recent call last):
+  File "/work/sim/campaign.py", line 38, in qe
+    r = qe_eos(by[name], cores=int(sys.argv[sys.argv.index('--cores') + 1]) if '--cores' in sys.argv else 3)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/sim/physics.py", line 120, in qe_eos
+    out = fit([r['volume'] for r in rows], [r['energy'] for r in rows])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/sim/physics.py", line 40, in fit
+    raise ValueError('energy has no minimum here')
+ValueError: energy has no minimum here
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/work/sim/campaign.py", line 40, in qe
+    r = qe_eos(by[name], scales=(0.88, 0.91) + SCALES + (1.09, 1.12))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/sim/physics.py", line 119, in qe_eos
+    rows = list(many.map(lambda s: qe_energy(scaled(atoms, s), mesh, q['ecut'], q['rho'], q['smear'], q['kind']), scales))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/conda/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/sim/physics.py", line 119, in <lambda>
+    rows = list(many.map(lambda s: qe_energy(scaled(atoms, s), mesh, q['ecut'], q['rho'], q['smear'], q['kind']), scales))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/sim/physics.py", line 103, in qe_energy
+    raise RuntimeError(f'Quantum ESPRESSO did not converge, see {key}.failed.log')
+RuntimeError: Quantum ESPRESSO did not converge, see 79ac4c9963bda9bba8f6.failed.log
+CrFe3-221 RuntimeError: Quantum ESPRESSO did not converge, see 79ac4c9963bda9bba8f6.failed.log None s
+CrFe3-225 173.1 2242.4 s
+AlFe3-221 167.7 957.9 s
+TiFe-221 192.9 1015.6 s
+AlCu3-225 133.2 1259.1 s
+Ni3Pt-221 208.8 1344.0 s
+Zr3Al-221 99.8 408.6 s
+ZrCo-221 139.3 704.6 s
+ZrNi2-227 166.7 3544.8 s
+CrNi3-221 190.2 1130.5 s
+FeCo-221 194.8 350.4 s
+FeCo3-221 210.9 898.5 s
+Co3Ni-221 205.1 894.4 s
+TiNi-221 159.9 563.9 s
+Mg3Al-225 43.0 260.7 s
+MgZr-221 71.1 148.0 s
+ZrFe2-227 146.6 1606.8999999999999 s
+Mg3Zr-221 54.6 288.4 s
+Mg3Al-221 44.4 195.9 s
+ZrW2-227 213.1 1163.7 s
+TaTi3-225 128.2 621.3 s
+TiCo3-221 195.5 783.4 s
+TiPd3-221 180.9 466.2 s
+FePd3-221 170.8 651.1 s
+ZrPd3-221 171.6 329.90000000000003 s
+MgAu-221 82.7 114.8 s
+AlPd3-221 166.3 204.1 s
+MgPd-221 94.2 97.5 s
+AlCu3-221 133.0 387.9 s
+TiCo2-227 157.1 3300.5 s
+TaTi3-221 128.4 347.4 s
+MgAg3-221 78.3 311.2 s
+MgPd3-221 130.8 229.70000000000002 s
+AlPd-221 155.2 74.0 s
+Ag3Pt-221 122.3 324.8 s
+ZrPt3-221 222.2 361.0 s
+AlCu-221 115.1 131.6 s
+TiPd-221 152.7 195.8 s
+CoNi3-221 199.1 1237.5 s
+MgAg-221 64.4 257.8 s
+Al2Pd-225 109.5 364.9 s
+ZrAl3-221 102.7 283.0 s
+MgAu3-221 114.0 686.9 s
+MgNi-221 89.8 784.6 s
+TiCu-221 131.0 314.1 s
+ZrCu-221 118.5 153.5 s
+Ag3Au-221 103.6 456.7 s
+CoPd3-221 172.1 927.4 s
+NiAu3-221 151.6 1169.9 s
+ZrPd-221 140.6 185.1 s
+Fe3Pd-221 167.9 989.7 s
+TiPt3-221 235.9 705.2 s
+AlNi3-221 183.3 1042.9 s
+Pd3Au-221 163.1 481.2 s
+Fe3Ni-221 181.6 1632.0 s
+MgCu2-227 92.9 1560.0 s
+MgPt3-221 186.8 363.6 s
+Fe3Pt-221 182.1 745.4 s
+Cu3Au-221 143.6 385.1 s
+CrPd3-221 154.5 989.8 s
+Fe3Ni-225 181.8 1234.1 s
+PdAu3-221 147.8 290.2 s
+Al2Au-225 104.4 200.6 s
+Al2Pt-225 129.3 142.7 s
+Traceback (most recent call last):
+  File "/work/sim/campaign.py", line 38, in qe
+    r = qe_eos(by[name], cores=int(sys.argv[sys.argv.index('--cores') + 1]) if '--cores' in sys.argv else 3)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/sim/physics.py", line 119, in qe_eos
+    rows = list(many.map(lambda s: qe_energy(scaled(atoms, s), mesh, q['ecut'], q['rho'], q['smear'], q['kind']), scales))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/conda/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/sim/physics.py", line 119, in <lambda>
+    rows = list(many.map(lambda s: qe_energy(scaled(atoms, s), mesh, q['ecut'], q['rho'], q['smear'], q['kind']), scales))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/sim/physics.py", line 103, in qe_energy
+    raise RuntimeError(f'Quantum ESPRESSO did not converge, see {key}.failed.log')
+RuntimeError: Quantum ESPRESSO did not converge, see 36f715c9a5cb20979266.failed.log
+ZrCo2-227 RuntimeError: Quantum ESPRESSO did not converge, see 36f715c9a5cb20979266.failed.log None s
